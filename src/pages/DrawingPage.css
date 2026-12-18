@@ -1,0 +1,106 @@
+.page.drawing-page {
+  padding-top: 56px;
+}
+
+.drawing-page__header {
+  margin-bottom: 8px;
+}
+
+.drawing-page__hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.drawing-page__elephant {
+  width: 148px;
+  flex: 0 0 148px;
+  margin-bottom: -6px;
+}
+
+.drawing-page__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 8vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--brand-deep);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+.drawing-page__lead {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.4;
+}
+
+.drawing-page__groups {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 20px;
+  padding-bottom: 8px;
+}
+
+.drawing-page__level {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--brand-deep);
+}
+
+.drawing-page__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.drawing-page__item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease;
+}
+
+.drawing-page__item:active {
+  transform: scale(0.97);
+}
+
+.drawing-page__thumb {
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.drawing-page__thumb :is(circle, ellipse, line, rect, path) {
+  stroke-width: 3.1;
+}
+
+.drawing-page__item-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 2px 2px;
+}
+
+.drawing-page__item-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.drawing-page__item-steps {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}

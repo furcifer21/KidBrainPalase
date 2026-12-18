@@ -1,0 +1,39 @@
+.home {
+  justify-content: center;
+  gap: 12px;
+  min-height: calc(100dvh - 40px);
+  padding-bottom: 130px;
+}
+
+.home__hero {
+  text-align: center;
+  padding-top: 18px;
+}
+
+.home__brand {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 11vw, 3.4rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: #163a62;
+  text-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.7),
+    0 8px 18px rgba(40, 90, 140, 0.18);
+}
+
+.home__tagline {
+  margin: 12px auto 0;
+  max-width: 26ch;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: #2a4d72;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.home__rooms {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}

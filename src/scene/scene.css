@@ -1,0 +1,1052 @@
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene--meadow {
+  background:
+    radial-gradient(circle at 82% 12%, rgba(255, 236, 140, 0.95) 0 7%, transparent 8%),
+    linear-gradient(180deg, #4eb6ff 0%, #86d4ff 38%, #c9f0ff 62%, #9be07a 62.2%, #5fbf4e 100%);
+}
+
+.scene--ocean {
+  background:
+    radial-gradient(circle at 18% 10%, rgba(255, 236, 140, 0.9) 0 6%, transparent 7%),
+    linear-gradient(180deg, #4ec4ff 0%, #8ad8ff 34%, #d7f4ff 52%, #2eb6d6 52.2%, #1488b0 100%);
+}
+
+.scene--studio {
+  background:
+    radial-gradient(circle at 78% 10%, rgba(255, 214, 120, 0.95) 0 7%, transparent 8%),
+    linear-gradient(180deg, #ffd27a 0%, #ffe7b0 36%, #fff4d8 62%, #f3c98a 100%);
+}
+
+.scene--aviary {
+  background:
+    radial-gradient(circle at 80% 12%, rgba(255, 236, 140, 0.92) 0 7%, transparent 8%),
+    linear-gradient(180deg, #67c4ff 0%, #a6e0ff 40%, #e4f7ff 68%, #8fd36a 100%);
+}
+
+.scene__sun {
+  position: absolute;
+  top: 28px;
+  right: 8%;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff6b0, #ffd24a 55%, #ffb020);
+  box-shadow: 0 0 0 10px rgba(255, 220, 90, 0.28), 0 0 40px rgba(255, 200, 60, 0.45);
+  animation: sun-pulse 5s ease-in-out infinite;
+}
+
+.scene__sun--sea {
+  left: 8%;
+  right: auto;
+}
+
+.scene__sun--studio {
+  background: radial-gradient(circle at 35% 35%, #fff4c4, #ffbf4a 55%, #ff9a2a);
+}
+
+.scene__cloud {
+  position: absolute;
+  background: #fff;
+  border-radius: 999px;
+  opacity: 0.92;
+  filter: drop-shadow(0 6px 0 rgba(120, 170, 210, 0.12));
+}
+
+.scene__cloud::before,
+.scene__cloud::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.scene__cloud--a {
+  top: 54px;
+  left: -40px;
+  width: 120px;
+  height: 36px;
+  animation: cloud-drift 28s linear infinite;
+}
+
+.scene__cloud--a::before {
+  width: 48px;
+  height: 48px;
+  top: -24px;
+  left: 18px;
+}
+
+.scene__cloud--a::after {
+  width: 36px;
+  height: 36px;
+  top: -16px;
+  left: 58px;
+}
+
+.scene__cloud--b {
+  top: 96px;
+  right: -20px;
+  width: 150px;
+  height: 40px;
+  animation: cloud-drift-rev 34s linear infinite;
+}
+
+.scene__cloud--b::before {
+  width: 56px;
+  height: 56px;
+  top: -28px;
+  left: 28px;
+}
+
+.scene__cloud--b::after {
+  width: 40px;
+  height: 40px;
+  top: -18px;
+  left: 78px;
+}
+
+.scene__cloud--c {
+  top: 28px;
+  left: 38%;
+  width: 90px;
+  height: 28px;
+  opacity: 0.8;
+  animation: cloud-drift 40s linear infinite;
+}
+
+.scene__cloud--c::before {
+  width: 36px;
+  height: 36px;
+  top: -18px;
+  left: 16px;
+}
+
+.scene__cloud--c::after {
+  width: 28px;
+  height: 28px;
+  top: -12px;
+  left: 46px;
+}
+
+.sky-bird {
+  position: absolute;
+  width: 42px;
+  height: 22px;
+  animation: bird-fly 16s linear infinite;
+}
+
+.sky-bird--1 {
+  top: 72px;
+  left: -50px;
+}
+
+.sky-bird--2 {
+  top: 118px;
+  left: -50px;
+  width: 34px;
+  animation-duration: 20s;
+  animation-delay: -6s;
+}
+
+.sky-bird--3 {
+  top: 48px;
+  left: -50px;
+  width: 28px;
+  animation-duration: 18s;
+  animation-delay: -11s;
+}
+
+.sky-bird--4 {
+  top: 150px;
+  left: -50px;
+  width: 30px;
+  animation-duration: 22s;
+  animation-delay: -3s;
+}
+
+.meadow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42vh;
+  min-height: 240px;
+}
+
+.meadow__hills,
+.meadow__flowers {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.meadow__bear {
+  position: absolute;
+  left: 6%;
+  bottom: 6px;
+  width: 112px;
+}
+
+.ocean {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 52vh;
+  min-height: 280px;
+}
+
+.ocean__water {
+  position: absolute;
+  inset: 18% 0 0;
+  background:
+    radial-gradient(ellipse 40% 18% at 20% 30%, rgba(255, 255, 255, 0.18), transparent 60%),
+    linear-gradient(180deg, #3ec4e0 0%, #1a96be 45%, #0e7398 100%);
+}
+
+.ocean__waves {
+  position: absolute;
+  left: -8%;
+  top: 14%;
+  width: 116%;
+  height: 90px;
+  animation: wave-slide 7s ease-in-out infinite;
+}
+
+.ocean__wave-path--a {
+  fill: rgba(255, 255, 255, 0.22);
+}
+
+.ocean__wave-path--b {
+  fill: rgba(180, 236, 255, 0.28);
+}
+
+.island {
+  position: absolute;
+  z-index: 1;
+}
+
+.island__sand {
+  width: 150px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #ffe7a8, #f0c56a 70%, #d9a84a);
+  box-shadow: 0 8px 0 rgba(14, 90, 120, 0.18);
+}
+
+.island--left {
+  left: 2%;
+  bottom: 28%;
+}
+
+.island--right {
+  right: 1%;
+  bottom: 34%;
+}
+
+.island--far {
+  left: 42%;
+  bottom: 46%;
+  transform: scale(0.62);
+  opacity: 0.92;
+}
+
+.palm {
+  position: absolute;
+  width: 86px;
+  height: 114px;
+}
+
+.palm--left {
+  left: 34px;
+  bottom: 22px;
+}
+
+.palm--right {
+  right: 28px;
+  bottom: 20px;
+}
+
+.palm--right-small {
+  right: 78px;
+  bottom: 16px;
+  width: 54px;
+  height: 76px;
+}
+
+.palm--far {
+  left: 36px;
+  bottom: 18px;
+}
+
+.palm__leaves {
+  transform-origin: 40px 42px;
+  animation: palm-sway 3.6s ease-in-out infinite;
+}
+
+.ocean__octopus {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: min(176px, 46vw);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.studio__elephant {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(168px, 42vw);
+  z-index: 2;
+}
+
+.splat {
+  position: absolute;
+  border-radius: 60% 40% 55% 45%;
+  opacity: 0.55;
+}
+
+.splat--1 {
+  width: 90px;
+  height: 70px;
+  top: 18%;
+  left: 6%;
+  background: #ff6b9d;
+  transform: rotate(-18deg);
+}
+
+.splat--2 {
+  width: 70px;
+  height: 58px;
+  top: 28%;
+  right: 10%;
+  background: #4aa3ff;
+  transform: rotate(22deg);
+}
+
+.splat--3 {
+  width: 54px;
+  height: 46px;
+  top: 46%;
+  left: 12%;
+  background: #ffd24a;
+}
+
+.splat--4 {
+  width: 64px;
+  height: 50px;
+  bottom: 22%;
+  left: 8%;
+  background: #7ed36a;
+  transform: rotate(12deg);
+}
+
+.splat--5 {
+  width: 48px;
+  height: 40px;
+  top: 14%;
+  left: 42%;
+  background: #c77dff;
+}
+
+.aviary__hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22vh;
+  background:
+    radial-gradient(ellipse 70% 80% at 20% 100%, #6fc85a 0 60%, transparent 61%),
+    radial-gradient(ellipse 80% 90% at 80% 110%, #5fbf4e 0 62%, transparent 63%),
+    linear-gradient(180deg, transparent, #4aaa40);
+}
+
+.aviary__parrot {
+  position: absolute;
+  right: 1%;
+  bottom: 16px;
+  width: min(190px, 50vw);
+  z-index: 2;
+}
+
+/* Octopus */
+.octopus {
+  position: relative;
+}
+
+.octopus__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  animation: mascot-bob 3.2s ease-in-out infinite;
+}
+
+.octopus__shadow {
+  fill: rgba(20, 50, 70, 0.16);
+}
+
+.octopus__arm {
+  fill: none;
+  stroke: #e44586;
+  stroke-width: 16;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: tentacle-wave 2.4s ease-in-out infinite;
+}
+
+.octopus__arm--2,
+.octopus__arm--5 {
+  animation-delay: -0.3s;
+}
+
+.octopus__arm--3,
+.octopus__arm--6 {
+  animation-delay: -0.6s;
+}
+
+.octopus__arm--4,
+.octopus__arm--8 {
+  animation-delay: -0.9s;
+}
+
+.octopus__arm--7,
+.octopus__arm--ask {
+  animation-delay: -1.2s;
+}
+
+.octopus__arm--ask {
+  stroke: #d63b7c;
+  animation-name: tentacle-ask;
+  animation-duration: 2.8s;
+}
+
+.octopus__suckers circle {
+  fill: #ffd0e2;
+}
+
+.octopus__head {
+  fill: #ff6aa2;
+}
+
+.octopus__belly {
+  fill: #ff8fba;
+  opacity: 0.7;
+}
+
+.octopus__shine {
+  fill: rgba(255, 255, 255, 0.35);
+}
+
+.octopus__eye ellipse:first-child {
+  fill: #fff;
+}
+
+.octopus__pupil {
+  fill: #2a2040;
+  animation: look-around 5.5s ease-in-out infinite;
+}
+
+.octopus__glint {
+  fill: #fff;
+}
+
+.octopus__lid {
+  fill: #ff6aa2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.8s ease-in-out infinite;
+}
+
+.octopus__cheek {
+  fill: #ff4f8a;
+  opacity: 0.45;
+}
+
+.octopus__smile {
+  fill: none;
+  stroke: #b42862;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.octopus__ask {
+  position: absolute;
+  top: 22%;
+  left: -4px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50% 50% 50% 8px;
+  background: #fffdf8;
+  box-shadow: 0 8px 18px rgba(20, 50, 70, 0.16);
+  display: grid;
+  place-items: center;
+  animation: ask-pop 2.4s ease-in-out infinite;
+  z-index: 3;
+}
+
+.octopus__ask-mark {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: #e44586;
+  line-height: 1;
+}
+
+.octopus--logo .octopus__svg {
+  filter: drop-shadow(0 10px 16px rgba(180, 40, 98, 0.22));
+}
+
+/* Elephant */
+.elephant__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  animation: mascot-bob 3.4s ease-in-out infinite;
+}
+
+.elephant__shadow {
+  fill: rgba(80, 50, 20, 0.16);
+}
+
+.elephant__body,
+.elephant__head,
+.elephant__ear {
+  fill: #b7c3d4;
+}
+
+.elephant__belly,
+.elephant__ear-inner {
+  fill: #f0c0cc;
+}
+
+.elephant__shine {
+  fill: rgba(255, 255, 255, 0.35);
+}
+
+.elephant__leg {
+  fill: #a8b5c8;
+}
+
+.elephant__paint-drop {
+  fill: #ff5d8f;
+  animation: bristle-dip 2.6s ease-in-out infinite;
+}
+
+.elephant__toe {
+  fill: #9aa8bc;
+}
+
+.elephant__ear--front {
+  transform-origin: 176px 78px;
+  animation: ear-flap 2.8s ease-in-out infinite;
+}
+
+.elephant__ear--back {
+  transform-origin: 78px 78px;
+  animation: ear-flap 2.8s ease-in-out infinite reverse;
+}
+
+.elephant__eye ellipse:first-child {
+  fill: #fff;
+}
+
+.elephant__pupil {
+  fill: #2a2438;
+}
+
+.elephant__glint {
+  fill: #fff;
+}
+
+.elephant__lid {
+  fill: #b7c3d4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5.2s ease-in-out infinite;
+}
+
+.elephant__cheek {
+  fill: #f09aaa;
+  opacity: 0.7;
+}
+
+.elephant__smile {
+  fill: none;
+  stroke: #6d5a6a;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.elephant__trunk path:first-child {
+  fill: none;
+  stroke: #b7c3d4;
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+
+.elephant__trunk-inner {
+  fill: none;
+  stroke: #a8b5c8;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.elephant__trunk {
+  transform-origin: 156px 112px;
+  animation: trunk-paint 2.6s ease-in-out infinite;
+}
+
+.elephant__brush rect:first-child {
+  fill: #c9843a;
+}
+
+.elephant__brush-metal {
+  fill: #d9dee8;
+}
+
+.elephant__bristles {
+  fill: #ff5d8f;
+  animation: bristle-dip 2.6s ease-in-out infinite;
+}
+
+.elephant__brush {
+  transform-origin: 194px 150px;
+  animation: brush-wave 2.6s ease-in-out infinite;
+}
+
+/* Parrot */
+.parrot {
+  position: relative;
+}
+
+.parrot__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.parrot__branch {
+  fill: none;
+  stroke: #8a5a28;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.parrot__leaf {
+  fill: #3dbe62;
+}
+
+.parrot__bird {
+  transform-origin: 112px 170px;
+  animation: mascot-bob 3s ease-in-out infinite;
+}
+
+.parrot__tail {
+  fill: #2f7dff;
+}
+
+.parrot__body,
+.parrot__head {
+  fill: #ff4d5a;
+}
+
+.parrot__belly {
+  fill: #ffd24a;
+}
+
+.parrot__wing ellipse {
+  fill: #2f9bff;
+}
+
+.parrot__wing path {
+  fill: none;
+  stroke: #1f78d6;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.parrot__wing {
+  transform-origin: 96px 128px;
+  animation: wing-flap 1.8s ease-in-out infinite;
+}
+
+.parrot__crest {
+  fill: #ffd24a;
+}
+
+.parrot__crest--2 {
+  fill: #ff9a2a;
+}
+
+.parrot__eye circle:first-child {
+  fill: #fff;
+}
+
+.parrot__pupil {
+  fill: #2a2040;
+}
+
+.parrot__glint {
+  fill: #fff;
+}
+
+.parrot__lid {
+  fill: #ff4d5a;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.4s ease-in-out infinite;
+}
+
+.parrot__cheek {
+  fill: #ff8a6a;
+  opacity: 0.7;
+}
+
+.parrot__beak path:first-child {
+  fill: #ffb020;
+}
+
+.parrot__beak-low {
+  fill: #f08a10;
+  transform-origin: 158px 92px;
+  animation: beak-talk 1.6s ease-in-out infinite;
+}
+
+.parrot__foot {
+  fill: none;
+  stroke: #f0a020;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.parrot__talk {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  min-width: 78px;
+  height: 34px;
+}
+
+.parrot__word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 6px 10px;
+  border-radius: 14px 14px 14px 4px;
+  background: #fffdf8;
+  box-shadow: 0 6px 14px rgba(20, 50, 70, 0.14);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  color: #d63b4a;
+  white-space: nowrap;
+}
+
+.parrot__word--en {
+  animation: word-swap 4.8s ease-in-out infinite;
+}
+
+.parrot__word--ro {
+  animation: word-swap 4.8s ease-in-out infinite;
+  animation-delay: -2.4s;
+}
+
+/* Bear */
+.bear__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  animation: mascot-bob 3.6s ease-in-out infinite;
+}
+
+.bear__shadow {
+  fill: rgba(40, 70, 20, 0.18);
+}
+
+.bear__body,
+.bear__head,
+.bear__ear,
+.bear__paw {
+  fill: #c4844a;
+}
+
+.bear__belly,
+.bear__muzzle,
+.bear__ear-inner {
+  fill: #e8c49a;
+}
+
+.bear__nose,
+.bear__eye circle:not(.bear__glint) {
+  fill: #3a2a22;
+}
+
+.bear__glint {
+  fill: #fff;
+}
+
+.bear__smile {
+  fill: none;
+  stroke: #6a4030;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.bear__wave {
+  transform-origin: 128px 120px;
+  animation: bear-wave 2.4s ease-in-out infinite;
+}
+
+@keyframes sun-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes cloud-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(110vw);
+  }
+}
+
+@keyframes cloud-drift-rev {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-110vw);
+  }
+}
+
+@keyframes bird-fly {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  25% {
+    transform: translateX(30vw) translateY(-10px);
+  }
+  50% {
+    transform: translateX(60vw) translateY(6px);
+  }
+  75% {
+    transform: translateX(90vw) translateY(-8px);
+  }
+  100% {
+    transform: translateX(120vw) translateY(0);
+  }
+}
+
+@keyframes wave-slide {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4%);
+  }
+}
+
+@keyframes palm-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes mascot-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes tentacle-wave {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes tentacle-ask {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(0);
+  }
+  93%,
+  96% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes look-around {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  30% {
+    transform: translateX(2px);
+  }
+  60% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes ask-pop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.06);
+  }
+}
+
+@keyframes ear-flap {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes trunk-paint {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes brush-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes bristle-dip {
+  0%,
+  100% {
+    fill: #ff5d8f;
+  }
+  50% {
+    fill: #4aa3ff;
+  }
+}
+
+@keyframes wing-flap {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes beak-talk {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes word-swap {
+  0%,
+  42% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50%,
+  92% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bear-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .octopus *,
+  .elephant *,
+  .parrot *,
+  .bear * {
+    animation: none !important;
+  }
+}
+
+.scene .ocean__octopus,
+.scene .studio__elephant,
+.scene .aviary__parrot,
+.scene .meadow__bear {
+  position: absolute;
+}
+
+@media (max-width: 420px) {
+  .meadow__bear {
+    width: 104px;
+  }
+
+  .island--far {
+    display: none;
+  }
+}

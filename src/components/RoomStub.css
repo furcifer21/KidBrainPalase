@@ -1,0 +1,58 @@
+.page.room-stub {
+  justify-content: center;
+  padding-top: 56px;
+}
+
+.room-stub__header {
+  display: contents;
+}
+
+.room-stub__card {
+  padding: 22px 22px 24px;
+  text-align: center;
+}
+
+.room-stub__eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.room-stub__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 8vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--brand-deep);
+}
+
+.room-stub__subtitle {
+  margin: 10px 0 0;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.room-stub__badge {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--room-accent) 20%, white);
+  color: var(--brand-deep);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  animation: float-soft 2.8s ease-in-out infinite;
+}
+
+.room-stub__hint {
+  margin: 18px auto 0;
+  max-width: 28ch;
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}

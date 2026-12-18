@@ -1,0 +1,166 @@
+:root {
+  --bg-sky-top: #4eb6ff;
+  --bg-sky-mid: #c9f0ff;
+  --bg-sky-bottom: #9be07a;
+  --ink: #1c2b3a;
+  --ink-soft: #3d5470;
+  --brand: #1f6fb2;
+  --brand-deep: #163a62;
+  --accent: #ff7a3d;
+  --accent-soft: #ffd24a;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-solid: #fffdf8;
+  --door-geo: #1aa3b8;
+  --door-draw: #f07838;
+  --door-lang: #3d7cc9;
+  --shadow: 0 12px 28px rgba(28, 50, 80, 0.16);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --font-display: 'Comfortaa', system-ui, sans-serif;
+  --font-body: 'Rubik', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  background: #4eb6ff;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 16px calc(20px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell--ocean,
+.app-shell--aviary {
+  padding-bottom: calc(190px + var(--safe-bottom));
+}
+
+.app-shell--studio {
+  padding-bottom: calc(28px + var(--safe-bottom));
+}
+
+.app-shell--home {
+  justify-content: center;
+}
+
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+  animation: rise-in 0.45s ease-out both;
+}
+
+.back-link {
+  position: fixed;
+  z-index: 5;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  left: max(16px, calc((100vw - 480px) / 2 + 16px));
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.94);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 16px rgba(22, 58, 98, 0.14);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1;
+  color: var(--brand-deep);
+}
+
+.back-link:active {
+  transform: scale(0.97);
+}
+
+.sheet {
+  --sheet-accent: var(--door-geo);
+  position: relative;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 253, 248, 0.98), rgba(255, 246, 232, 0.96));
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 16px 32px rgba(22, 58, 98, 0.16);
+}
+
+.sheet::before {
+  content: '';
+  display: block;
+  height: 7px;
+  margin: 12px 16px 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--sheet-accent), color-mix(in srgb, var(--sheet-accent) 55%, white));
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes door-pop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
